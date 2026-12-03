@@ -120,7 +120,10 @@ class RetrievalEvaluator:
             for example in examples
         ]
       users = self._embedder.embed_users(
-          embedder_params, profiles=profiles, histories=histories
+          embedder_params,
+          profiles=profiles,
+          histories=histories,
+          sources=[data.source(example) for example in examples],
       )
       ranks = rewards.retrieval_ranks(
           users, *self._embed_items(name, embedder_params)

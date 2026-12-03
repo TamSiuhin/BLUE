@@ -14,6 +14,7 @@
 """Writing textual user profiles."""
 
 from collections.abc import Mapping, Sequence
+import functools
 from typing import Any
 
 import jax
@@ -31,8 +32,11 @@ def profile_prompt(
     max_input_len: int,
 ) -> str:
   """The profile prompt with as much recent history as fits."""
-  fits = generator.fits(prompts.build_profile_prompt, max_input_len)
-  return prompts.build_profile_prompt(data.fit_history(example, fits))
+  build_prompt = functools.partial(
+      prompts.build_profile_prompt, source=data.source(example)
+  )
+  fits = generator.fits(build_prompt, max_input_len)
+  return build_prompt(data.fit_history(example, fits))
 
 
 class ProfileWriter:

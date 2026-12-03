@@ -250,6 +250,7 @@ BLUE reads these files directly; the datasets are named `simply_json:blue_{domai
 - **Test:** `test_{stem}_99neg_multipossplit_ids.json`, with 1 positive and 99 negatives per user.
 - **Train:** `train_{stem}_500neg_multipossplit_ids.json`, with 500 negatives per example; the reward of stage 1 samples 128 of them. Except for Sports, the file is larger than the training set of the paper, so BLUE keeps a fixed random subset of the size in Table 1. The paper only trains on Clothing; the other training files are on the Hub too.
 - **Items:** `{stem}_short_id2doc.json`, as in the paper: empty fields are left out and long descriptions are cut.
+- **Prompts:** Google Local has its own: the profiler is told about places to visit, and the embedding model retrieves places instead of items.
 
 <details>
 <summary><b>Use your own data</b></summary>
@@ -416,6 +417,7 @@ pytest
 - **$R_{I \to U}$** is InfoNCE, as in the paper. `--set reward.item_to_user_formulation=margin` gives the similarity margin of an earlier version.
 - **Length penalty.** The paper has none, so it is off. `--set reward.overlong_buffer=512` penalizes profiles that get close to the length limit.
 - **Embedding input.** It ends with `<|endoftext|>`, like the official tokenizer of Qwen3-Embedding.
+- **Prompts for Google Local.** The profile prompt and the embedding instruction are about places (`source='google'` in [`blue/data.py`](blue/data.py)). The next-item questions of $R_{\mathrm{text}}$ and the judges keep the product wording; they are only used in training, which is on Clothing.
 - **Discarded samples.** Truncated profiles, and users whose profiles all get the same reward, are left out of the update. See `filter_truncated` and `filter_zero_variance`.
 
 </details>

@@ -17,15 +17,32 @@ from collections.abc import Sequence
 import re
 
 
+# The prompts that depend on the data: 'amazon' for products and 'google' for
+# places of Google Local Reviews.
+SOURCES = ('amazon', 'google')
+
 ################################################################################
 # Profile generation (Table 22).
 
+PROFILE_INSTRUCTIONS = {
+    'amazon': (
+        'You are an expert recommendation system. The user history is provided'
+        ' in the format of [product_name | rating], where rating=1 is the'
+        ' lowest and rating=5 is the highest. Your task is to summarize the'
+        ' user interest, preferences, and that can be directly used to predict'
+        ' what product the user would likely to purchase next.'
+    ),
+    'google': (
+        'You are an expert recommendation system. The google review history is'
+        ' provided in the format of [location name | location address |'
+        ' rating], where rating=1 is the lowest and rating=5 is the highest.'
+        ' Your task is to summarize the user interest, preferences, and that'
+        ' can be directly used to predict what location the user would want to'
+        ' visit next.'
+    ),
+}
 PROFILE_PROMPT = (
-    'You are an expert recommendation system. The user history is provided in'
-    ' the format of [product_name | rating], where rating=1 is the lowest and'
-    ' rating=5 is the highest. Your task is to summarize the user interest,'
-    ' preferences, and that can be directly used to predict what product the'
-    ' user would likely to purchase next.\n'
+    '{instruction}\n'
     'User History:\n{user_history}\n'
     'Summarize the preferences of the user that can be used to predict the'
     " user's next behavior within 200 words."
@@ -34,10 +51,16 @@ PROFILE_PROMPT = (
 ################################################################################
 # Embedding inputs (Tables 9-11).
 
-EMBEDDING_INSTRUCTION = (
-    'Given a user profile, retrieve items that the user is most likely to'
-    ' purchase next.'
-)
+EMBEDDING_INSTRUCTIONS = {
+    'amazon': (
+        'Given a user profile, retrieve items that the user is most likely to'
+        ' purchase next.'
+    ),
+    'google': (
+        'Given a user profile, retrieve places that the user is most likely to'
+        ' visit next.'
+    ),
+}
 
 AMAZON_ITEM_TEMPLATE = (
     'Product Item Title: {title}\n'
@@ -128,9 +151,11 @@ def format_history(interactions: Sequence[str]) -> str:
   return ', '.join(interactions)
 
 
-def build_profile_prompt(history: str) -> str:
+def build_profile_prompt(history: str, source: str = 'amazon') -> str:
   """The prompt that the profiler turns into a textual profile."""
-  return PROFILE_PROMPT.format(user_history=history)
+  return PROFILE_PROMPT.format(
+      instruction=PROFILE_INSTRUCTIONS[source], user_history=history
+  )
 
 
 def build_user_context(

@@ -22,6 +22,7 @@ from blue import data
 from blue import judge
 from blue import mcq
 from blue import prompts
+from simply import data_lib
 
 
 OPTIONS = ('Trail Shoes', 'Desk Mat', 'Cold Brew Jar', 'Pruning Shears')
@@ -39,6 +40,15 @@ class PromptsTest(absltest.TestCase):
     self.assertEqual(prompts.get_title(amazon), 'Desk Mat')
     self.assertEqual(prompts.get_title(google), 'Cafe')
     self.assertEqual(prompts.get_title('Just a title\nmore'), 'Just a title')
+
+  def test_prompts_of_each_source(self):
+    for table in (prompts.PROFILE_INSTRUCTIONS, prompts.EMBEDDING_INSTRUCTIONS):
+      self.assertCountEqual(table, prompts.SOURCES)
+    self.assertIn('[product_name | rating]', prompts.build_profile_prompt('h'))
+    google = prompts.build_profile_prompt('h', source='google')
+    self.assertIn('[location name | location address | rating]', google)
+    self.assertTrue(google.endswith('within 200 words.'))
+    self.assertIn('retrieve places', prompts.EMBEDDING_INSTRUCTIONS['google'])
 
   def test_braces_survive(self):
     prompt = prompts.build_profile_prompt('[{odd} title | 5.0]')
@@ -121,6 +131,7 @@ class DataTest(absltest.TestCase):
     self.assertEqual(
         examples[0],
         dict(
+            source='amazon',
             uid='test_x-0',
             user_id='U0',
             history=['[a | 5.0]', '[b, c | 4.0]'],
@@ -138,6 +149,14 @@ class DataTest(absltest.TestCase):
     ).load()
     self.assertLen(subset, 3)
     self.assertLen({example['uid'] for example in subset}, 3)
+
+  def test_registered_sources(self):
+    for domain in data.DOMAINS:
+      source = data_lib.DataSourceRegistry.get_instance(
+          f'simply_json:blue_{domain}_test'
+      ).source
+      self.assertEqual(source, 'google' if domain == 'google' else 'amazon')
+    self.assertEqual(data.source({}), 'amazon')
 
   def test_sample_negatives(self):
     example = dict(negative=[str(i) for i in range(50)])

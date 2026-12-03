@@ -41,6 +41,9 @@ or in a simpler format, as in `examples/toy`:
 
 A `query` is cut into interactions, so that the user embedding can use the most
 recent ones. A query that cannot be cut exactly is used as is.
+
+The `source` of a split selects its prompts: Google Local Reviews have their own
+(see `prompts.SOURCES`).
 """
 
 from collections.abc import Callable, Mapping, Sequence
@@ -92,6 +95,8 @@ class NextItemJSON(data_lib.SimpleDataSource):
   # If set, a random subset of this many examples, the same on every host.
   num_examples: int | None = None
   subset_seed: int = 0
+  # Selects the prompts, see `prompts.SOURCES`.
+  source: str = 'amazon'
 
   def load(self) -> list[dict[str, Any]]:
     path = epath.Path(self.path)
@@ -105,7 +110,8 @@ class NextItemJSON(data_lib.SimpleDataSource):
       )
     id2doc = json.loads(id2doc_path.read_text())
     return [
-        resolve_example(raw_examples[i], id2doc, uid=f'{path.stem}-{i}')
+        {'source': self.source}
+        | resolve_example(raw_examples[i], id2doc, uid=f'{path.stem}-{i}')
         for i in indices
     ]
 
@@ -176,6 +182,7 @@ for _domain, _stem in _PROFILEOPT_STEMS.items():
   # The paper uses the shorter item documents, without empty fields and with
   # descriptions cut to about 500 words.
   _id2doc = os.path.join(PROFILEOPT_DIR, f'{_stem}_short_id2doc.json')
+  _source = 'google' if _domain == 'google' else 'amazon'
   register_dataset(
       f'blue_{_domain}_train',
       os.path.join(
@@ -183,11 +190,13 @@ for _domain, _stem in _PROFILEOPT_STEMS.items():
       ),
       id2doc_path=_id2doc,
       num_examples=_PAPER_TRAIN_EXAMPLES[_domain],
+      source=_source,
   )
   register_dataset(
       f'blue_{_domain}_test',
       os.path.join(PROFILEOPT_DIR, f'test_{_stem}_99neg_multipossplit_ids.json'),
       id2doc_path=_id2doc,
+      source=_source,
   )
 for _split in ('train', 'test'):
   register_dataset(
@@ -197,6 +206,11 @@ for _split in ('train', 'test'):
 
 ################################################################################
 # User histories.
+
+
+def source(example: Mapping[str, Any]) -> str:
+  """Which prompts fit the user, see `prompts.SOURCES`."""
+  return example.get('source', 'amazon')
 
 
 def history_text(

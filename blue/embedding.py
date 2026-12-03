@@ -51,7 +51,8 @@ class EmbedderConfig:
   init_ckpt_step: int = -1
   # For tests and the toy config: allow a model without checkpoint.
   allow_random_init: bool = False
-  instruction: str = prompts.EMBEDDING_INSTRUCTION
+  # Task instruction in front of a user. None: the one of its data source.
+  instruction: str | None = None
   pooling: str = 'last_token'  # Or 'mean'.
   # Appended to every sequence. Qwen3-Embedding was trained to pool the state at
   # this token, which is not the `eos_token` of its tokenizer config. Empty
@@ -168,12 +169,15 @@ class TextEmbedder:
       tokens = [self.vocab.bos_id] + tokens
     return tokens[: max_len - 1] + [self.eos_id]
 
-  def tokenize_user(self, *, history: str = '', profile: str = '') -> list[int]:
+  def tokenize_user(
+      self, *, history: str = '', profile: str = '', source: str = 'amazon'
+  ) -> list[int]:
     """Tokenizes a user context, which starts with the task instruction."""
+    instruction = self.config.instruction
+    if instruction is None:
+      instruction = prompts.EMBEDDING_INSTRUCTIONS[source]
     text = prompts.build_user_context(
-        history=history,
-        profile=profile,
-        instruction=self.config.instruction,
+        history=history, profile=profile, instruction=instruction
     )
     return self.tokenize(text, self.config.user_max_len)
 
@@ -215,14 +219,18 @@ class TextEmbedder:
       *,
       profiles: Sequence[str],
       histories: Sequence[str] | None = None,
+      sources: Sequence[str] | None = None,
   ) -> np.ndarray:
     """Embeds profiles, each optionally preceded by its history."""
     histories = histories if histories is not None else [''] * len(profiles)
+    sources = sources if sources is not None else ['amazon'] * len(profiles)
     return self.embed(
         params,
         [
-            self.tokenize_user(history=history, profile=profile)
-            for history, profile in zip(histories, profiles, strict=True)
+            self.tokenize_user(history=history, profile=profile, source=source)
+            for history, profile, source in zip(
+                histories, profiles, sources, strict=True
+            )
         ],
     )
 

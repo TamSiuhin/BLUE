@@ -222,7 +222,9 @@ def run_experiment(
       if profile and rng.random() < config.profile_only_probability:
         history = ''
       user_tokens.append(
-          embedder.tokenize_user(history=history, profile=profile)
+          embedder.tokenize_user(
+              history=history, profile=profile, source=data.source(example)
+          )
       )
     item_tokens = [embedder.tokenize_item(e['positive']) for e in examples]
     users = embedding.pad_batch(

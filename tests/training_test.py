@@ -27,6 +27,7 @@ from blue import configs
 from blue import embedding
 from blue import main
 from blue import profiler_trainer
+from blue import prompts
 from blue import reward_fns
 from blue import scl_trainer
 from simply import config_lib
@@ -172,6 +173,18 @@ class EmbeddingTest(absltest.TestCase):
     truncated = self.embedder.tokenize('abc' * 100, 10)
     self.assertLen(truncated, 10)
     self.assertEqual(truncated[-1], self.embedder.eos_id)
+
+  def test_instruction_of_the_source(self):
+    for source in prompts.SOURCES:
+      text = prompts.build_user_context(
+          history='h',
+          profile='p',
+          instruction=prompts.EMBEDDING_INSTRUCTIONS[source],
+      )
+      self.assertEqual(
+          self.embedder.tokenize_user(history='h', profile='p', source=source),
+          self.embedder.tokenize(text, self.embedder.config.user_max_len),
+      )
 
   def test_candidates(self):
     positives, negatives, mask = self.embedder.embed_candidates(

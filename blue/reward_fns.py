@@ -167,6 +167,11 @@ def _ask_next_item(
   return correct, asked
 
 
+def _sources(batch: ProfileBatch) -> list[str]:
+  """The data source of the user of each profile."""
+  return [data.source(batch.examples[u]) for u in batch.user_index]
+
+
 def _masked_mean(x: np.ndarray, mask: np.ndarray) -> float:
   return float(np.mean(x[mask])) if np.any(mask) else 0.0
 
@@ -256,7 +261,10 @@ class BlueReward(RewardFn):
               for u in batch.user_index
           ]
         users = self._embedder.embed_users(
-            self._params, profiles=batch.profiles, histories=histories
+            self._params,
+            profiles=batch.profiles,
+            histories=histories,
+            sources=_sources(batch),
         )
         view_reward, view_metrics = self._view_reward(
             users, batch, candidates, same_item
@@ -306,7 +314,9 @@ class LangPTuneReward(RewardFn):
             for i, example in enumerate(batch.examples)
         ],
     )
-    users = self._embedder.embed_users(self._params, profiles=batch.profiles)
+    users = self._embedder.embed_users(
+        self._params, profiles=batch.profiles, sources=_sources(batch)
+    )
     ranks = rewards.retrieval_ranks(
         users,
         positives[batch.user_index],
