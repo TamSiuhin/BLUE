@@ -42,7 +42,7 @@
 - 📝 **Readable.** A user is a short text that people can inspect and other LLMs can use.
 - 🎯 **Trained for retrieval.** The profile is rewarded for moving the user closer to the next item and away from the others.
 - 🌍 **Transfers across domains.** Trained on Amazon Clothing only, then applied zero-shot to Books, Electronics, Sports and Google Local.
-- 🧩 **Works with a frozen embedding model**, and improves further when the embedding model is trained on the profiles.
+- 🧩 **Works with a frozen embedding model.** Training the embedding model on the profiles improves four of the five datasets further (not Books).
 
 ## 🧠 How it works
 
@@ -69,7 +69,7 @@ A text-space reward checks that the profile is also useful as text. The profiler
 
 ```math
 R_{\mathrm{final}} = R_{\mathrm{emb}} + R_{\mathrm{text}}, \qquad
-R_{\mathrm{text}} = \mathbb{1}[\text{the answer is correct}]
+R_{\mathrm{text}} = \mathbf{1}[\text{the answer is correct}]
 ```
 
 The profiler maximizes $R_{\mathrm{final}}$ with GRPO.
@@ -276,7 +276,7 @@ Training uses up to 128 negatives per user, and the test sets have 99. [`scripts
 
 </details>
 
-## 🏋️ Training
+## 🔥 Training
 
 ```bash
 EXP=$HOME/exp
@@ -328,7 +328,7 @@ All the experiments are in [`blue/configs.py`](blue/configs.py).
 
 ## 🔎 Evaluation
 
-`blue.evaluate` writes the profiles of the test users, ranks their items, and reports MRR and NDCG and Recall at 1, 5 and 10. With `--output_dir` it also saves the profiles.
+`blue.evaluate` writes the profiles of the test users, ranks their items, and reports MRR, and NDCG and Recall at 1, 5 and 10. With `--output_dir` it also saves the profiles.
 
 ```bash
 # 10 history + BLUE profile, frozen embedding model.
@@ -375,7 +375,7 @@ To read the code, start with [`rewards.py`](blue/rewards.py), then [`reward_fns.
 
 This is a cleaned-up version of the research code.
 
-| | |
+| Status | What |
 | :-- | :-- |
 | ✅ **Tested** | Unit tests; both stages, resuming and evaluation with toy models on CPU, with 1 and 4 (simulated) devices; converted tiny Gemma 3 and Qwen 3 models match Hugging Face |
 | ⚠️ **Not tested yet** | Pretrained weights, real GPUs and TPUs, several hosts, and the results of the paper |
