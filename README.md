@@ -400,20 +400,6 @@ pip install -e ".[dev]"
 pytest
 ```
 
-<details>
-<summary><b>Implementation notes</b></summary>
-<br>
-
-- **History.** The profiler reads the whole history. If the prompt is too long, the oldest interactions are dropped. Only $e_u^{(1)}$ is limited to the 10 most recent interactions.
-- **Negatives.** $R_{U \to I}$ uses the sampled negatives and the next items of the other users in the batch. $R_{I \to U}$ uses the profiles of the other users. Users with the same next item are never negatives of each other.
-- **$R_{I \to U}$** is InfoNCE, as in the paper. `--set reward.item_to_user_formulation=margin` gives the similarity margin of an earlier version.
-- **Length penalty.** The paper has none, so it is off. `--set reward.overlong_buffer=512` penalizes profiles that get close to the length limit.
-- **Embedding input.** It ends with `<|endoftext|>`, like the official tokenizer of Qwen3-Embedding.
-- **Prompts for Google Local.** The profile prompt and the embedding instruction are about places (`source='google'` in [`blue/data.py`](blue/data.py)). The next-item questions of $R_{\mathrm{text}}$ and the judges keep the product wording; they are only used in training, which is on Clothing.
-- **Discarded samples.** Truncated profiles, and users whose profiles all get the same reward, are left out of the update. See `filter_truncated` and `filter_zero_variance`.
-
-</details>
-
 ## 📚 Citation
 
 ```bibtex
