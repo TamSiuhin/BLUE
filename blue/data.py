@@ -13,19 +13,34 @@
 # limitations under the License.
 """Datasets for BLUE.
 
-Every split is a JSON list of users, next to an `id2doc.json` that maps item ids
-to item documents (see `prompts.AMAZON_ITEM_TEMPLATE`):
+The data of the paper is on Hugging Face, in `Zhaoxuan/ProfileOpt`. Download it
+into `$SIMPLY_DATASETS/ProfileOpt` (see the README); every split is then
+available as `simply_json:blue_{domain}_{train,test}`.
+
+A split is a JSON list of users, read together with an `id2doc` file that maps
+item ids to item documents (see `prompts.AMAZON_ITEM_TEMPLATE`). A user is
+either in the format of ProfileOpt:
 
   {
-    "uid": "...",                                  # optional
-    "history": ["[Trail shoes | 5.0]", ...],       # oldest interaction first
-    "positive": "item_id",                         # the next item
-    "negative": ["item_id", ...]                   # sampled negatives
+    "extra_info": {"user_id": "..."},
+    "multi_input": {
+      "query": "[Trail shoes | 5.0], [Running belt | 4.0]",  # oldest first
+      "positive_document": "item_id",                        # the next item
+      "negative_document": ["item_id", ...]                  # negatives
+    }
   }
 
-`history` may be replaced by `query`, a single pre-formatted string. Such a
-string cannot be cut into interactions, so it is then used as is for both the
-profiler and the history part of the user embedding.
+or in a simpler format, as in `examples/toy`:
+
+  {
+    "uid": "...",                                            # optional
+    "history": ["[Trail shoes | 5.0]", "[Running belt | 4.0]"],
+    "positive": "item_id",
+    "negative": ["item_id", ...]
+  }
+
+A `query` is cut into interactions, so that the user embedding can use the most
+recent ones. A query that cannot be cut exactly is used as is.
 """
 
 from collections.abc import Callable, Mapping, Sequence
@@ -33,6 +48,7 @@ import dataclasses
 import functools
 import json
 import os
+import re
 from typing import Any
 
 from etils import epath
@@ -43,9 +59,27 @@ from simply import data_lib
 
 
 DOMAINS = ('clothing', 'books', 'electronics', 'sports', 'google')
-BLUE_DATA_DIR = os.path.join(data_lib.DATASETS_DIR, 'blue')
+HF_DATASET = 'Zhaoxuan/ProfileOpt'
+PROFILEOPT_DIR = os.path.join(data_lib.DATASETS_DIR, 'ProfileOpt', 'processed')
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOY_DATA_DIR = os.path.join(_REPO_ROOT, 'examples', 'toy')
+
+# File names in ProfileOpt.
+_PROFILEOPT_STEMS = {
+    'clothing': '5core_Clothing_Shoes_and_Jewelry',
+    'books': '5core_Books',
+    'electronics': '5core_Electronics',
+    'sports': '5core_Sports_and_Outdoors',
+    'google': '10core_New_York',
+}
+# The training sets of the paper (Table 1) are random subsets of these files.
+_PAPER_TRAIN_EXAMPLES = {
+    'clothing': 106_946,
+    'books': 44_420,
+    'electronics': 58_422,
+    'sports': None,  # The whole file.
+    'google': 100_000,
+}
 
 
 @dataclasses.dataclass(frozen=True)
@@ -53,16 +87,26 @@ class NextItemJSON(data_lib.SimpleDataSource):
   """A split of next-item examples, with item ids resolved to documents."""
 
   path: str
+  # Default: `id2doc.json` next to `path`.
   id2doc_path: str | None = None
+  # If set, a random subset of this many examples, the same on every host.
+  num_examples: int | None = None
+  subset_seed: int = 0
 
   def load(self) -> list[dict[str, Any]]:
     path = epath.Path(self.path)
     id2doc_path = epath.Path(self.id2doc_path or path.parent / 'id2doc.json')
     raw_examples = json.loads(path.read_text())
+    indices = range(len(raw_examples))
+    if self.num_examples is not None and self.num_examples < len(raw_examples):
+      rng = np.random.default_rng(self.subset_seed)
+      indices = sorted(
+          rng.choice(len(raw_examples), self.num_examples, replace=False)
+      )
     id2doc = json.loads(id2doc_path.read_text())
     return [
-        resolve_example(example, id2doc, uid=f'{path.parent.name}-{i}')
-        for i, example in enumerate(raw_examples)
+        resolve_example(raw_examples[i], id2doc, uid=f'{path.stem}-{i}')
+        for i in indices
     ]
 
 
@@ -70,6 +114,7 @@ def resolve_example(
     example: Mapping[str, Any], id2doc: Mapping[str, str], uid: str
 ) -> dict[str, Any]:
   """Validates a raw example and replaces item ids with their documents."""
+  example = _normalize(example)
   if not example.get('history') and not example.get('query'):
     raise ValueError(f'{uid}: an example needs a `history` or a `query`.')
 
@@ -81,25 +126,70 @@ def resolve_example(
   negative = example.get('negative') or []
   if isinstance(negative, str):
     negative = [negative]
-  return {'uid': uid} | dict(example) | {
+  return {'uid': uid} | example | {
       'positive': _doc(example['positive']),
       'negative': [_doc(item_id) for item_id in negative],
   }
 
 
-def register_dataset(name: str, path: str) -> None:
+def _normalize(example: Mapping[str, Any]) -> dict[str, Any]:
+  """Converts the ProfileOpt format, and cuts a `query` into interactions."""
+  example = dict(example)
+  if 'multi_input' in example:
+    inputs = example['multi_input']
+    example = {
+        'user_id': (example.get('extra_info') or {}).get('user_id'),
+        'query': inputs.get('query'),
+        'positive': inputs.get('positive_document'),
+        'negative': inputs.get('negative_document'),
+    }
+  if not example.get('history') and example.get('query'):
+    if (history := split_history(example['query'])) is not None:
+      del example['query']
+      example['history'] = history
+  return example
+
+
+# One interaction ends with ` | rating]` and is followed by `, [` or the end.
+_INTERACTION = re.compile(
+    r'\[.*?\|\s*-?\d+(?:\.\d+)?\](?=, \[|\Z)', re.DOTALL
+)
+
+
+def split_history(query: str) -> list[str] | None:
+  """Cuts `[a | 5.0], [b | 4.0]` into interactions; None if it is not exact."""
+  interactions = _INTERACTION.findall(query)
+  if interactions and prompts.format_history(interactions) == query:
+    return interactions
+  return None
+
+
+def register_dataset(name: str, path: str, **kwargs: Any) -> None:
   """Makes the JSON split at `path` available as `simply_json:{name}`."""
   data_lib.DataSourceRegistry.register(
-      functools.partial(NextItemJSON, path=path), name=f'simply_json:{name}'
+      functools.partial(NextItemJSON, path=path, **kwargs),
+      name=f'simply_json:{name}',
   )
 
 
+for _domain, _stem in _PROFILEOPT_STEMS.items():
+  # The paper uses the shorter item documents, without empty fields and with
+  # descriptions cut to about 500 words.
+  _id2doc = os.path.join(PROFILEOPT_DIR, f'{_stem}_short_id2doc.json')
+  register_dataset(
+      f'blue_{_domain}_train',
+      os.path.join(
+          PROFILEOPT_DIR, f'train_{_stem}_500neg_multipossplit_ids.json'
+      ),
+      id2doc_path=_id2doc,
+      num_examples=_PAPER_TRAIN_EXAMPLES[_domain],
+  )
+  register_dataset(
+      f'blue_{_domain}_test',
+      os.path.join(PROFILEOPT_DIR, f'test_{_stem}_99neg_multipossplit_ids.json'),
+      id2doc_path=_id2doc,
+  )
 for _split in ('train', 'test'):
-  for _domain in DOMAINS:
-    register_dataset(
-        f'blue_{_domain}_{_split}',
-        os.path.join(BLUE_DATA_DIR, _domain, f'{_split}.json'),
-    )
   register_dataset(
       f'blue_toy_{_split}', os.path.join(TOY_DATA_DIR, f'{_split}.json')
   )

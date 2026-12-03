@@ -225,18 +225,37 @@ mv ~/.cache/simply/vocabs/tokenizer.model ~/.cache/simply/vocabs/gemma3_cleaned_
 
 ### Data
 
-The paper uses [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/) and Google Local Reviews (New York). Users have 20 to 1000 interactions, and the target is the most recent one.
+The processed data of the paper is on Hugging Face: 🤗 [**Zhaoxuan/ProfileOpt**](https://huggingface.co/datasets/Zhaoxuan/ProfileOpt), built from [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/) and Google Local Reviews (New York). Download what BLUE uses (4.2 GB):
 
-```
-~/.cache/simply/datasets/blue/
-├── clothing/            # also books, electronics, sports, google
-│   ├── train.json
-│   ├── test.json
-│   └── id2doc.json
-└── ...
+```bash
+hf download Zhaoxuan/ProfileOpt --repo-type dataset --local-dir ~/.cache/simply/datasets/ProfileOpt \
+  --include "processed/test_*core_*_99neg_multipossplit_ids.json" \
+  --include "processed/*_short_id2doc.json" \
+  --include "processed/train_5core_Clothing_Shoes_and_Jewelry_500neg_multipossplit_ids.json"
 ```
 
-`train.json` and `test.json` are lists of users, and `id2doc.json` maps item ids to item texts:
+> [!NOTE]
+> The dataset is private for now. Run `hf auth login` with an account that can read it.
+
+BLUE reads these files directly; the datasets are named `simply_json:blue_{domain}_{train,test}`.
+
+| Domain | `{stem}` | Test users | Training examples |
+| :-- | :-- | --: | --: |
+| `clothing` | `5core_Clothing_Shoes_and_Jewelry` | 1,209 | 106,946 |
+| `books` | `5core_Books` | 1,252 | 44,420 |
+| `electronics` | `5core_Electronics` | 1,256 | 58,422 |
+| `sports` | `5core_Sports_and_Outdoors` | 1,295 | 22,673 |
+| `google` | `10core_New_York` | 1,338 | 100,000 |
+
+- **Test:** `test_{stem}_99neg_multipossplit_ids.json`, with 1 positive and 99 negatives per user.
+- **Train:** `train_{stem}_500neg_multipossplit_ids.json`, with 500 negatives per example; the reward of stage 1 samples 128 of them. Except for Sports, the file is larger than the training set of the paper, so BLUE keeps a fixed random subset of the size in Table 1. The paper only trains on Clothing; the other training files are on the Hub too.
+- **Items:** `{stem}_short_id2doc.json`, as in the paper: empty fields are left out and long descriptions are cut.
+
+<details>
+<summary><b>Use your own data</b></summary>
+<br>
+
+A split is a JSON list of users, next to an `id2doc.json` that maps item ids to item texts. Besides the format of ProfileOpt, BLUE reads a simpler one, used in [`examples/toy`](examples/toy):
 
 ```jsonc
 // train.json, test.json
@@ -249,11 +268,13 @@ The paper uses [Amazon Reviews 2023](https://amazon-reviews-2023.github.io/) and
 
 // id2doc.json
 {
-  "item025": "Product Item Title: ...\nProduct Item Description: ...\nProduct Item Features: ..."
+  "item025": "Product Item Title: ...\n\nProduct Item Description: ...\n\nProduct Item Features: ..."
 }
 ```
 
-Training uses up to 128 negatives per user, and the test sets have 99. [`scripts/make_toy_data.py`](scripts/make_toy_data.py) is a complete example of writing this format.
+Add a split with `register_dataset(name, path)` in [`blue/data.py`](blue/data.py). [`scripts/make_toy_data.py`](scripts/make_toy_data.py) is a complete example of writing this format.
+
+</details>
 
 <details>
 <summary><b>Dataset statistics in the paper</b></summary>
@@ -379,7 +400,7 @@ This is a cleaned-up version of the research code.
 | :-- | :-- |
 | ✅ **Tested** | Unit tests; both stages, resuming and evaluation with toy models on CPU, with 1 and 4 (simulated) devices; converted tiny Gemma 3 and Qwen 3 models match Hugging Face |
 | ⚠️ **Not tested yet** | Pretrained weights, real GPUs and TPUs, several hosts, and the results of the paper |
-| ❌ **Not included** | Preprocessing of the raw reviews, the question answering evaluation with Gemma3-12B-it, the sequential recommenders (SASRec, Bert4Rec, UniSRec), and trained checkpoints |
+| ❌ **Not included** | Preprocessing of the raw reviews (its output is [on the Hub](https://huggingface.co/datasets/Zhaoxuan/ProfileOpt)), the question answering evaluation with Gemma3-12B-it, the sequential recommenders (SASRec, Bert4Rec, UniSRec), and trained checkpoints |
 
 ```bash
 pip install -e ".[dev]"

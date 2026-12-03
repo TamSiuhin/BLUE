@@ -124,8 +124,8 @@ JUDGE_SCORE_PROMPT = (
 
 
 def format_history(interactions: Sequence[str]) -> str:
-  """Joins formatted interactions, one per line, oldest first."""
-  return '\n'.join(interactions)
+  """Joins formatted interactions, oldest first, as in the data of the paper."""
+  return ', '.join(interactions)
 
 
 def build_profile_prompt(history: str) -> str:
