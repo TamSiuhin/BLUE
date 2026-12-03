@@ -44,6 +44,9 @@
 - 🌍 **Transfers across domains.** Trained on Amazon Clothing only, then applied zero-shot to Books, Electronics, Sports and Google Local.
 - 🧩 **Works with a frozen embedding model.** Training the embedding model on the profiles improves four of the five datasets further (not Books).
 
+> [!NOTE]
+> The experiments of the paper were run on Google's internal infrastructure, on TPUs. This repository is an open-source implementation of BLUE.
+
 ## 🧠 How it works
 
 <div align="center">
@@ -81,7 +84,7 @@ Supervised contrastive learning (SCL) on the histories and profiles, with $L_{\m
 ## 📊 Results
 
 > [!NOTE]
-> All the numbers in this section are **reported in the paper**. They were not produced with this cleaned-up code.
+> All the numbers in this section are **reported in the paper**, from the original experiments on Google's internal infrastructure.
 
 Every test user has 1 positive item and 99 random negatives. With a frozen embedding model, BLUE is the best on all five datasets:
 
