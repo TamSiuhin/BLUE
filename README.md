@@ -81,7 +81,7 @@ Supervised contrastive learning (SCL) on the histories and profiles, with $L_{\m
 ## 📊 Results
 
 > [!NOTE]
-> All the numbers in this section are **reported in the paper**. They were not produced with this cleaned-up code; see [Status](#-status).
+> All the numbers in this section are **reported in the paper**. They were not produced with this cleaned-up code.
 
 Every test user has 1 positive item and 99 random negatives. With a frozen embedding model, BLUE is the best on all five datasets:
 
@@ -393,15 +393,7 @@ BLUE/
 
 To read the code, start with [`rewards.py`](blue/rewards.py), then [`reward_fns.py`](blue/reward_fns.py) and [`profiler_trainer.py`](blue/profiler_trainer.py).
 
-## 🧪 Status
-
-This is a cleaned-up version of the research code.
-
-| Status | What |
-| :-- | :-- |
-| ✅ **Tested** | Unit tests; both stages, resuming and evaluation with toy models on CPU, with 1 and 4 (simulated) devices; converted tiny Gemma 3 and Qwen 3 models match Hugging Face |
-| ⚠️ **Not tested yet** | Pretrained weights, real GPUs and TPUs, several hosts, and the results of the paper |
-| ❌ **Not included** | Preprocessing of the raw reviews (its output is [on the Hub](https://huggingface.co/datasets/Zhaoxuan/ProfileOpt)), the question answering evaluation with Gemma3-12B-it, the sequential recommenders (SASRec, Bert4Rec, UniSRec), and trained checkpoints |
+Run the tests with:
 
 ```bash
 pip install -e ".[dev]"
