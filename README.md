@@ -146,25 +146,6 @@ Table 4 of the paper. A frozen Gemma3-12B-it answers the questions.
 
 </details>
 
-<details>
-<summary><b>Table: ablation</b> (NDCG@10 for retrieval, next-item accuracy for QA)</summary>
-<br>
-
-| Variant | Clothing | Books | Google | Clothing QA | Books QA | Google QA |
-| :-- | :-: | :-: | :-: | :-: | :-: | :-: |
-| 🔵 **BLUE** | .173 | **.329** | .264 | **.557** | **.669** | **.510** |
-| without $R_{\mathrm{emb}}$ | .136 | .252 | .230 | .501 | .619 | .405 |
-| without $R_{\mathrm{text}}$ | .172 | **.329** | **.265** | .510 | .633 | .484 |
-| without $e_u^{(1)}$ | .171 | .323 | .253 | .534 | .635 | .466 |
-| without $e_u^{(2)}$ | .161 | .292 | .253 | .529 | .628 | .421 |
-| without $R_{U \to I}$ | .134 | .252 | .230 | .515 | .628 | .441 |
-| without $R_{I \to U}$ | .162 | .285 | .241 | .524 | .634 | .451 |
-| REINFORCE++ instead of GRPO | **.176** | .326 | .249 | .542 | .632 | .493 |
-
-Table 6 of the paper. The embedding-space reward drives retrieval; the text-space reward mostly helps question answering.
-
-</details>
-
 ## 🚀 Quick start
 
 Python 3.11 or newer.
@@ -339,14 +320,6 @@ All the experiments are in [`blue/configs.py`](blue/configs.py).
 | LangPTune, RLAIF or RLPF + SCL | `BlueSCL` | `--set profiler.init_ckpt_dir=...` |
 | Base + SCL | `BaseSCL` | |
 | 10H + SCL | `HistorySCL` | |
-| **Ablations** | | |
-| without $R_{\mathrm{emb}}$ | `BlueGemma1BNoEmb` | |
-| without $R_{\mathrm{text}}$ | `BlueGemma1BNoText` | |
-| without $e_u^{(1)}$ | `BlueGemma1B` | `--set reward.history_profile_weight=0` |
-| without $e_u^{(2)}$ | `BlueGemma1B` | `--set reward.profile_weight=0` |
-| without $R_{U \to I}$ | `BlueGemma1B` | `--set reward.use_user_to_item=False` |
-| without $R_{I \to U}$ | `BlueGemma1B` | `--set reward.use_item_to_user=False` |
-| REINFORCE++ | `BlueGemma1BReinforcePP` | |
 
 ## 🔎 Evaluation
 
