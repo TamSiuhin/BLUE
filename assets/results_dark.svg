@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="292" viewBox="0 0 1000 292" role="img" aria-label="NDCG@10 of next-item retrieval with a frozen embedding model. BLUE is best on all five datasets.">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}</style>
+<rect width="1000" height="292" fill="#0d1117"/>
+<text x="16" y="26" font-size="16" font-weight="600" fill="#efefef">Next-item retrieval with a frozen embedding model (NDCG@10)</text>
+<text x="140" y="99.5" font-size="13" text-anchor="end" font-weight="400" fill="#9c9c9c">10 history</text>
+<text x="140" y="128.5" font-size="13" text-anchor="end" font-weight="400" fill="#9c9c9c">+ Base profile</text>
+<text x="140" y="157.5" font-size="13" text-anchor="end" font-weight="400" fill="#9c9c9c">+ RLAIF profile</text>
+<text x="140" y="186.5" font-size="13" text-anchor="end" font-weight="400" fill="#9c9c9c">+ RLPF profile</text>
+<text x="140" y="215.5" font-size="13" text-anchor="end" font-weight="400" fill="#9c9c9c">+ LangPTune profile</text>
+<text x="140" y="244.5" font-size="13" text-anchor="end" font-weight="600" fill="#efefef">+ BLUE profile</text>
+<text x="152.0" y="56" font-size="13.5" font-weight="600" fill="#efefef">Clothing</text>
+<text x="152.0" y="72" font-size="11.5" fill="#9c9c9c">training domain</text>
+<path d="M152.0 86h21.6a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-21.6z" fill="#4a4f57"><title>Clothing, 10 history: 0.085</title></path>
+<path d="M152.0 115h37.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-37.3z" fill="#4a4f57"><title>Clothing, + Base profile: 0.137</title></path>
+<path d="M152.0 144h36.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-36.7z" fill="#4a4f57"><title>Clothing, + RLAIF profile: 0.135</title></path>
+<path d="M152.0 173h34.6a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-34.6z" fill="#4a4f57"><title>Clothing, + RLPF profile: 0.128</title></path>
+<path d="M152.0 202h42.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-42.2z" fill="#4a4f57"><title>Clothing, + LangPTune profile: 0.153</title></path>
+<text x="204.2" y="215.5" font-size="12.5" font-weight="400" fill="#9c9c9c">0.153</text>
+<path d="M152.0 231h48.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-48.2z" fill="#338ced"><title>Clothing, + BLUE profile: 0.173</title></path>
+<text x="210.2" y="244.5" font-size="12.5" font-weight="600" fill="#efefef">0.173</text>
+<line x1="152.0" x2="152.0" y1="82" y2="253" stroke="#2b3038" stroke-width="1"/>
+<text x="323.6" y="56" font-size="13.5" font-weight="600" fill="#efefef">Books</text>
+<text x="323.6" y="72" font-size="11.5" fill="#9c9c9c">zero-shot transfer</text>
+<path d="M323.6 86h28.9a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-28.9z" fill="#4a4f57"><title>Books, 10 history: 0.109</title></path>
+<path d="M323.6 115h79.6a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-79.6z" fill="#4a4f57"><title>Books, + Base profile: 0.277</title></path>
+<path d="M323.6 144h72.0a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-72.0z" fill="#4a4f57"><title>Books, + RLAIF profile: 0.252</title></path>
+<path d="M323.6 173h69.6a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-69.6z" fill="#4a4f57"><title>Books, + RLPF profile: 0.244</title></path>
+<path d="M323.6 202h80.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-80.2z" fill="#4a4f57"><title>Books, + LangPTune profile: 0.279</title></path>
+<text x="413.8" y="215.5" font-size="12.5" font-weight="400" fill="#9c9c9c">0.279</text>
+<path d="M323.6 231h95.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-95.3z" fill="#338ced"><title>Books, + BLUE profile: 0.329</title></path>
+<text x="428.9" y="244.5" font-size="12.5" font-weight="600" fill="#efefef">0.329</text>
+<line x1="323.6" x2="323.6" y1="82" y2="253" stroke="#2b3038" stroke-width="1"/>
+<text x="495.2" y="56" font-size="13.5" font-weight="600" fill="#efefef">Electronics</text>
+<text x="495.2" y="72" font-size="11.5" fill="#9c9c9c">zero-shot transfer</text>
+<path d="M495.2 86h21.9a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-21.9z" fill="#4a4f57"><title>Electronics, 10 history: 0.086</title></path>
+<path d="M495.2 115h30.4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-30.4z" fill="#4a4f57"><title>Electronics, + Base profile: 0.114</title></path>
+<path d="M495.2 144h34.6a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-34.6z" fill="#4a4f57"><title>Electronics, + RLAIF profile: 0.128</title></path>
+<path d="M495.2 173h34.9a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-34.9z" fill="#4a4f57"><title>Electronics, + RLPF profile: 0.129</title></path>
+<text x="540.1" y="186.5" font-size="12.5" font-weight="400" fill="#9c9c9c">0.129</text>
+<path d="M495.2 202h33.1a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-33.1z" fill="#4a4f57"><title>Electronics, + LangPTune profile: 0.123</title></path>
+<path d="M495.2 231h39.1a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-39.1z" fill="#338ced"><title>Electronics, + BLUE profile: 0.143</title></path>
+<text x="544.3" y="244.5" font-size="12.5" font-weight="600" fill="#efefef">0.143</text>
+<line x1="495.2" x2="495.2" y1="82" y2="253" stroke="#2b3038" stroke-width="1"/>
+<text x="666.8" y="56" font-size="13.5" font-weight="600" fill="#efefef">Sports</text>
+<text x="666.8" y="72" font-size="11.5" fill="#9c9c9c">zero-shot transfer</text>
+<path d="M666.8 86h33.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-33.7z" fill="#4a4f57"><title>Sports, 10 history: 0.125</title></path>
+<path d="M666.8 115h50.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-50.3z" fill="#4a4f57"><title>Sports, + Base profile: 0.180</title></path>
+<path d="M666.8 144h50.3a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-50.3z" fill="#4a4f57"><title>Sports, + RLAIF profile: 0.180</title></path>
+<path d="M666.8 173h49.4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-49.4z" fill="#4a4f57"><title>Sports, + RLPF profile: 0.177</title></path>
+<path d="M666.8 202h52.4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-52.4z" fill="#4a4f57"><title>Sports, + LangPTune profile: 0.187</title></path>
+<text x="729.2" y="215.5" font-size="12.5" font-weight="400" fill="#9c9c9c">0.187</text>
+<path d="M666.8 231h55.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-55.7z" fill="#338ced"><title>Sports, + BLUE profile: 0.198</title></path>
+<text x="732.5" y="244.5" font-size="12.5" font-weight="600" fill="#efefef">0.198</text>
+<line x1="666.8" x2="666.8" y1="82" y2="253" stroke="#2b3038" stroke-width="1"/>
+<text x="838.4" y="56" font-size="13.5" font-weight="600" fill="#efefef">Google</text>
+<text x="838.4" y="72" font-size="11.5" fill="#9c9c9c">zero-shot transfer</text>
+<path d="M838.4 86h55.4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-55.4z" fill="#4a4f57"><title>Google, 10 history: 0.197</title></path>
+<path d="M838.4 115h64.2a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-64.2z" fill="#4a4f57"><title>Google, + Base profile: 0.226</title></path>
+<path d="M838.4 144h65.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-65.7z" fill="#4a4f57"><title>Google, + RLAIF profile: 0.231</title></path>
+<path d="M838.4 173h66.6a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-66.6z" fill="#4a4f57"><title>Google, + RLPF profile: 0.234</title></path>
+<path d="M838.4 202h71.4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-71.4z" fill="#4a4f57"><title>Google, + LangPTune profile: 0.250</title></path>
+<text x="919.8" y="215.5" font-size="12.5" font-weight="400" fill="#9c9c9c">0.250</text>
+<path d="M838.4 231h75.7a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-75.7z" fill="#338ced"><title>Google, + BLUE profile: 0.264</title></path>
+<text x="924.1" y="244.5" font-size="12.5" font-weight="600" fill="#efefef">0.264</text>
+<line x1="838.4" x2="838.4" y1="82" y2="253" stroke="#2b3038" stroke-width="1"/>
+<text x="16" y="282" font-size="11.5" fill="#9c9c9c">Numbers from Table 2 of the paper. Labeled: BLUE and the best alternative. All bars share one scale.</text></svg>

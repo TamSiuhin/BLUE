@@ -1,0 +1,194 @@
+[
+ {
+  "uid": "test-0",
+  "history": [
+   "[Pruning Shears | 1.0]",
+   "[Standing Desk | 5.0]",
+   "[Mechanical Keyboard | 4.0]",
+   "[Monitor Arm | 4.0]",
+   "[Wrist Rest | 4.0]",
+   "[Cable Tray | 4.0]",
+   "[Gooseneck Kettle | 1.0]"
+  ],
+  "positive": "item022",
+  "negative": [
+   "item007",
+   "item012",
+   "item011",
+   "item027",
+   "item026",
+   "item004",
+   "item015",
+   "item003",
+   "item000"
+  ]
+ },
+ {
+  "uid": "test-1",
+  "history": [
+   "[Desk Mat | 5.0]",
+   "[Monitor Arm | 4.0]",
+   "[Wrist Rest | 4.0]",
+   "[Standing Desk | 5.0]",
+   "[Trail Shoes | 2.0]",
+   "[Mechanical Keyboard | 5.0]",
+   "[Cold Brew Jar | 1.0]"
+  ],
+  "positive": "item021",
+  "negative": [
+   "item001",
+   "item010",
+   "item007",
+   "item030",
+   "item014",
+   "item029",
+   "item008",
+   "item011",
+   "item005"
+  ]
+ },
+ {
+  "uid": "test-2",
+  "history": [
+   "[Wrist Rest | 4.0]",
+   "[Paper Filters | 1.0]",
+   "[Task Lamp | 5.0]",
+   "[Standing Desk | 4.0]",
+   "[Cable Tray | 4.0]",
+   "[Pour-over Dripper | 1.0]",
+   "[Mechanical Keyboard | 5.0]"
+  ],
+  "positive": "item022",
+  "negative": [
+   "item029",
+   "item013",
+   "item004",
+   "item006",
+   "item014",
+   "item030",
+   "item031",
+   "item011",
+   "item009"
+  ]
+ },
+ {
+  "uid": "test-3",
+  "history": [
+   "[Head Torch | 5.0]",
+   "[Merino Socks | 4.0]",
+   "[Foam Roller | 5.0]",
+   "[Task Lamp | 1.0]",
+   "[Cable Tray | 1.0]",
+   "[Compression Sleeves | 5.0]",
+   "[Hydration Pack | 4.0]"
+  ],
+  "positive": "item008",
+  "negative": [
+   "item007",
+   "item005",
+   "item031",
+   "item000",
+   "item030",
+   "item025",
+   "item027",
+   "item002",
+   "item021"
+  ]
+ },
+ {
+  "uid": "test-4",
+  "history": [
+   "[Desk Mat | 1.0]",
+   "[Reflective Vest | 2.0]",
+   "[Paper Filters | 5.0]",
+   "[Burr Grinder | 4.0]",
+   "[Pour-over Dripper | 5.0]",
+   "[Milk Frother | 5.0]",
+   "[Cold Brew Jar | 4.0]"
+  ],
+  "positive": "item006",
+  "negative": [
+   "item018",
+   "item016",
+   "item023",
+   "item020",
+   "item008",
+   "item017",
+   "item024",
+   "item026",
+   "item029"
+  ]
+ },
+ {
+  "uid": "test-5",
+  "history": [
+   "[Milk Frother | 5.0]",
+   "[Cold Brew Jar | 4.0]",
+   "[Espresso Tamper | 5.0]",
+   "[Pour-over Dripper | 5.0]",
+   "[Paper Filters | 4.0]",
+   "[Standing Desk | 2.0]",
+   "[Trail Shoes | 1.0]"
+  ],
+  "positive": "item002",
+  "negative": [
+   "item024",
+   "item031",
+   "item018",
+   "item020",
+   "item016",
+   "item014",
+   "item011",
+   "item029",
+   "item015"
+  ]
+ },
+ {
+  "uid": "test-6",
+  "history": [
+   "[Laptop Stand | 4.0]",
+   "[Monitor Arm | 5.0]",
+   "[Mechanical Keyboard | 4.0]",
+   "[Compost Bin | 2.0]",
+   "[Standing Desk | 5.0]",
+   "[Wrist Rest | 5.0]",
+   "[Running Belt | 2.0]"
+  ],
+  "positive": "item020",
+  "negative": [
+   "item004",
+   "item026",
+   "item001",
+   "item014",
+   "item031",
+   "item010",
+   "item000",
+   "item015",
+   "item008"
+  ]
+ },
+ {
+  "uid": "test-7",
+  "history": [
+   "[Standing Desk | 2.0]",
+   "[Hydration Pack | 4.0]",
+   "[Task Lamp | 2.0]",
+   "[Compression Sleeves | 5.0]",
+   "[Merino Socks | 4.0]",
+   "[Reflective Vest | 4.0]",
+   "[Running Belt | 4.0]"
+  ],
+  "positive": "item014",
+  "negative": [
+   "item018",
+   "item006",
+   "item021",
+   "item004",
+   "item000",
+   "item024",
+   "item028",
+   "item020",
+   "item019"
+  ]
+ }
+]

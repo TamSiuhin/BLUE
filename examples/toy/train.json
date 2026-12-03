@@ -1,0 +1,770 @@
+[
+ {
+  "uid": "train-0",
+  "history": [
+   "[Watering Can | 5.0]",
+   "[Plant Labels | 5.0]",
+   "[Compost Bin | 4.0]",
+   "[Pruning Shears | 5.0]",
+   "[Cold Brew Jar | 2.0]",
+   "[Running Belt | 1.0]",
+   "[Herb Planter | 4.0]"
+  ],
+  "positive": "item025",
+  "negative": [
+   "item023",
+   "item002",
+   "item021",
+   "item010",
+   "item015",
+   "item017",
+   "item003",
+   "item011",
+   "item013"
+  ]
+ },
+ {
+  "uid": "train-1",
+  "history": [
+   "[Wrist Rest | 5.0]",
+   "[Task Lamp | 4.0]",
+   "[Desk Mat | 4.0]",
+   "[Reflective Vest | 2.0]",
+   "[Paper Filters | 1.0]",
+   "[Mechanical Keyboard | 5.0]",
+   "[Cable Tray | 4.0]"
+  ],
+  "positive": "item016",
+  "negative": [
+   "item002",
+   "item031",
+   "item010",
+   "item024",
+   "item015",
+   "item003",
+   "item009",
+   "item025",
+   "item026"
+  ]
+ },
+ {
+  "uid": "train-2",
+  "history": [
+   "[Laptop Stand | 5.0]",
+   "[Coffee Scale | 1.0]",
+   "[Desk Mat | 4.0]",
+   "[Task Lamp | 4.0]",
+   "[Cable Tray | 5.0]",
+   "[Milk Frother | 1.0]",
+   "[Mechanical Keyboard | 5.0]"
+  ],
+  "positive": "item017",
+  "negative": [
+   "item029",
+   "item004",
+   "item030",
+   "item001",
+   "item002",
+   "item025",
+   "item012",
+   "item024",
+   "item008"
+  ]
+ },
+ {
+  "uid": "train-3",
+  "history": [
+   "[Watering Can | 1.0]",
+   "[Compression Sleeves | 5.0]",
+   "[Reflective Vest | 4.0]",
+   "[Wrist Rest | 2.0]",
+   "[Hydration Pack | 4.0]",
+   "[Merino Socks | 5.0]",
+   "[Foam Roller | 5.0]"
+  ],
+  "positive": "item009",
+  "negative": [
+   "item019",
+   "item005",
+   "item018",
+   "item021",
+   "item001",
+   "item003",
+   "item004",
+   "item007",
+   "item027"
+  ]
+ },
+ {
+  "uid": "train-4",
+  "history": [
+   "[Burr Grinder | 4.0]",
+   "[Foam Roller | 2.0]",
+   "[Milk Frother | 4.0]",
+   "[Coffee Scale | 4.0]",
+   "[Pour-over Dripper | 4.0]",
+   "[Head Torch | 1.0]",
+   "[Paper Filters | 5.0]"
+  ],
+  "positive": "item004",
+  "negative": [
+   "item027",
+   "item011",
+   "item016",
+   "item010",
+   "item015",
+   "item028",
+   "item017",
+   "item019",
+   "item021"
+  ]
+ },
+ {
+  "uid": "train-5",
+  "history": [
+   "[Trail Shoes | 5.0]",
+   "[Merino Socks | 5.0]",
+   "[Compression Sleeves | 5.0]",
+   "[Head Torch | 5.0]",
+   "[Hydration Pack | 4.0]",
+   "[Watering Can | 1.0]",
+   "[Milk Frother | 1.0]"
+  ],
+  "positive": "item010",
+  "negative": [
+   "item003",
+   "item027",
+   "item022",
+   "item005",
+   "item000",
+   "item023",
+   "item021",
+   "item024",
+   "item017"
+  ]
+ },
+ {
+  "uid": "train-6",
+  "history": [
+   "[Laptop Stand | 4.0]",
+   "[Wrist Rest | 5.0]",
+   "[Seed Starter Tray | 1.0]",
+   "[Monitor Arm | 4.0]",
+   "[Task Lamp | 4.0]",
+   "[Mechanical Keyboard | 5.0]",
+   "[Trail Shoes | 1.0]"
+  ],
+  "positive": "item020",
+  "negative": [
+   "item026",
+   "item028",
+   "item027",
+   "item004",
+   "item009",
+   "item012",
+   "item013",
+   "item002",
+   "item000"
+  ]
+ },
+ {
+  "uid": "train-7",
+  "history": [
+   "[Laptop Stand | 2.0]",
+   "[Foam Roller | 5.0]",
+   "[Head Torch | 5.0]",
+   "[Merino Socks | 4.0]",
+   "[Compression Sleeves | 5.0]",
+   "[Running Belt | 4.0]",
+   "[Milk Frother | 1.0]"
+  ],
+  "positive": "item012",
+  "negative": [
+   "item001",
+   "item023",
+   "item018",
+   "item017",
+   "item022",
+   "item031",
+   "item021",
+   "item006",
+   "item002"
+  ]
+ },
+ {
+  "uid": "train-8",
+  "history": [
+   "[Head Torch | 4.0]",
+   "[Herb Planter | 2.0]",
+   "[Reflective Vest | 4.0]",
+   "[Trail Shoes | 4.0]",
+   "[Merino Socks | 4.0]",
+   "[Espresso Tamper | 1.0]",
+   "[Foam Roller | 4.0]"
+  ],
+  "positive": "item015",
+  "negative": [
+   "item028",
+   "item002",
+   "item000",
+   "item016",
+   "item022",
+   "item003",
+   "item031",
+   "item004",
+   "item019"
+  ]
+ },
+ {
+  "uid": "train-9",
+  "history": [
+   "[Gooseneck Kettle | 5.0]",
+   "[Compost Bin | 2.0]",
+   "[Milk Frother | 4.0]",
+   "[Plant Labels | 2.0]",
+   "[Paper Filters | 5.0]",
+   "[Cold Brew Jar | 5.0]",
+   "[Pour-over Dripper | 5.0]"
+  ],
+  "positive": "item003",
+  "negative": [
+   "item008",
+   "item012",
+   "item030",
+   "item016",
+   "item018",
+   "item027",
+   "item019",
+   "item010",
+   "item026"
+  ]
+ },
+ {
+  "uid": "train-10",
+  "history": [
+   "[Soil Meter | 1.0]",
+   "[Milk Frother | 4.0]",
+   "[Compression Sleeves | 2.0]",
+   "[Burr Grinder | 5.0]",
+   "[Pour-over Dripper | 5.0]",
+   "[Coffee Scale | 5.0]",
+   "[Gooseneck Kettle | 4.0]"
+  ],
+  "positive": "item004",
+  "negative": [
+   "item017",
+   "item021",
+   "item011",
+   "item029",
+   "item025",
+   "item023",
+   "item026",
+   "item018",
+   "item024"
+  ]
+ },
+ {
+  "uid": "train-11",
+  "history": [
+   "[Milk Frother | 4.0]",
+   "[Espresso Tamper | 4.0]",
+   "[Cold Brew Jar | 5.0]",
+   "[Paper Filters | 5.0]",
+   "[Reflective Vest | 1.0]",
+   "[Compost Bin | 1.0]",
+   "[Pour-over Dripper | 5.0]"
+  ],
+  "positive": "item006",
+  "negative": [
+   "item011",
+   "item020",
+   "item025",
+   "item024",
+   "item017",
+   "item022",
+   "item023",
+   "item014",
+   "item021"
+  ]
+ },
+ {
+  "uid": "train-12",
+  "history": [
+   "[Pruning Shears | 1.0]",
+   "[Milk Frother | 4.0]",
+   "[Coffee Scale | 4.0]",
+   "[Burr Grinder | 5.0]",
+   "[Gooseneck Kettle | 4.0]",
+   "[Laptop Stand | 1.0]",
+   "[Cold Brew Jar | 4.0]"
+  ],
+  "positive": "item003",
+  "negative": [
+   "item014",
+   "item027",
+   "item012",
+   "item011",
+   "item031",
+   "item022",
+   "item020",
+   "item019",
+   "item029"
+  ]
+ },
+ {
+  "uid": "train-13",
+  "history": [
+   "[Burr Grinder | 5.0]",
+   "[Espresso Tamper | 5.0]",
+   "[Paper Filters | 5.0]",
+   "[Milk Frother | 4.0]",
+   "[Herb Planter | 1.0]",
+   "[Seed Starter Tray | 1.0]",
+   "[Cold Brew Jar | 5.0]"
+  ],
+  "positive": "item002",
+  "negative": [
+   "item016",
+   "item027",
+   "item012",
+   "item020",
+   "item026",
+   "item017",
+   "item023",
+   "item010",
+   "item024"
+  ]
+ },
+ {
+  "uid": "train-14",
+  "history": [
+   "[Pour-over Dripper | 4.0]",
+   "[Paper Filters | 5.0]",
+   "[Coffee Scale | 4.0]",
+   "[Desk Mat | 2.0]",
+   "[Pruning Shears | 1.0]",
+   "[Burr Grinder | 5.0]",
+   "[Gooseneck Kettle | 5.0]"
+  ],
+  "positive": "item004",
+  "negative": [
+   "item014",
+   "item017",
+   "item025",
+   "item027",
+   "item021",
+   "item023",
+   "item020",
+   "item015",
+   "item008"
+  ]
+ },
+ {
+  "uid": "train-15",
+  "history": [
+   "[Coffee Scale | 5.0]",
+   "[Running Belt | 1.0]",
+   "[Milk Frother | 5.0]",
+   "[Gooseneck Kettle | 4.0]",
+   "[Cable Tray | 1.0]",
+   "[Cold Brew Jar | 5.0]",
+   "[Paper Filters | 5.0]"
+  ],
+  "positive": "item001",
+  "negative": [
+   "item021",
+   "item012",
+   "item023",
+   "item027",
+   "item010",
+   "item030",
+   "item019",
+   "item031",
+   "item009"
+  ]
+ },
+ {
+  "uid": "train-16",
+  "history": [
+   "[Laptop Stand | 2.0]",
+   "[Herb Planter | 4.0]",
+   "[Pruning Shears | 4.0]",
+   "[Soil Meter | 4.0]",
+   "[Plant Labels | 4.0]",
+   "[Monitor Arm | 1.0]",
+   "[Garden Gloves | 5.0]"
+  ],
+  "positive": "item028",
+  "negative": [
+   "item019",
+   "item020",
+   "item010",
+   "item022",
+   "item003",
+   "item009",
+   "item004",
+   "item012",
+   "item018"
+  ]
+ },
+ {
+  "uid": "train-17",
+  "history": [
+   "[Wrist Rest | 1.0]",
+   "[Standing Desk | 1.0]",
+   "[Paper Filters | 4.0]",
+   "[Milk Frother | 4.0]",
+   "[Gooseneck Kettle | 4.0]",
+   "[Espresso Tamper | 5.0]",
+   "[Pour-over Dripper | 5.0]"
+  ],
+  "positive": "item006",
+  "negative": [
+   "item011",
+   "item012",
+   "item021",
+   "item026",
+   "item029",
+   "item010",
+   "item031",
+   "item027",
+   "item028"
+  ]
+ },
+ {
+  "uid": "train-18",
+  "history": [
+   "[Pour-over Dripper | 5.0]",
+   "[Espresso Tamper | 5.0]",
+   "[Paper Filters | 4.0]",
+   "[Desk Mat | 1.0]",
+   "[Coffee Scale | 5.0]",
+   "[Reflective Vest | 1.0]",
+   "[Burr Grinder | 5.0]"
+  ],
+  "positive": "item005",
+  "negative": [
+   "item008",
+   "item015",
+   "item019",
+   "item010",
+   "item027",
+   "item012",
+   "item014",
+   "item031",
+   "item025"
+  ]
+ },
+ {
+  "uid": "train-19",
+  "history": [
+   "[Pour-over Dripper | 4.0]",
+   "[Burr Grinder | 5.0]",
+   "[Standing Desk | 1.0]",
+   "[Paper Filters | 5.0]",
+   "[Plant Labels | 1.0]",
+   "[Coffee Scale | 4.0]",
+   "[Gooseneck Kettle | 5.0]"
+  ],
+  "positive": "item004",
+  "negative": [
+   "item025",
+   "item028",
+   "item018",
+   "item013",
+   "item026",
+   "item010",
+   "item011",
+   "item017",
+   "item030"
+  ]
+ },
+ {
+  "uid": "train-20",
+  "history": [
+   "[Garden Gloves | 4.0]",
+   "[Plant Labels | 5.0]",
+   "[Soil Meter | 5.0]",
+   "[Seed Starter Tray | 5.0]",
+   "[Desk Mat | 2.0]",
+   "[Cold Brew Jar | 1.0]",
+   "[Watering Can | 4.0]"
+  ],
+  "positive": "item024",
+  "negative": [
+   "item017",
+   "item013",
+   "item004",
+   "item018",
+   "item022",
+   "item009",
+   "item011",
+   "item002",
+   "item007"
+  ]
+ },
+ {
+  "uid": "train-21",
+  "history": [
+   "[Running Belt | 1.0]",
+   "[Pruning Shears | 5.0]",
+   "[Herb Planter | 4.0]",
+   "[Merino Socks | 2.0]",
+   "[Compost Bin | 5.0]",
+   "[Garden Gloves | 4.0]",
+   "[Soil Meter | 5.0]"
+  ],
+  "positive": "item025",
+  "negative": [
+   "item022",
+   "item014",
+   "item012",
+   "item005",
+   "item013",
+   "item019",
+   "item020",
+   "item007",
+   "item023"
+  ]
+ },
+ {
+  "uid": "train-22",
+  "history": [
+   "[Mechanical Keyboard | 5.0]",
+   "[Coffee Scale | 1.0]",
+   "[Desk Mat | 5.0]",
+   "[Standing Desk | 5.0]",
+   "[Wrist Rest | 4.0]",
+   "[Running Belt | 2.0]",
+   "[Task Lamp | 4.0]"
+  ],
+  "positive": "item020",
+  "negative": [
+   "item002",
+   "item029",
+   "item015",
+   "item007",
+   "item025",
+   "item012",
+   "item008",
+   "item000",
+   "item003"
+  ]
+ },
+ {
+  "uid": "train-23",
+  "history": [
+   "[Wrist Rest | 5.0]",
+   "[Desk Mat | 5.0]",
+   "[Standing Desk | 4.0]",
+   "[Cable Tray | 4.0]",
+   "[Herb Planter | 1.0]",
+   "[Mechanical Keyboard | 5.0]",
+   "[Gooseneck Kettle | 1.0]"
+  ],
+  "positive": "item017",
+  "negative": [
+   "item005",
+   "item002",
+   "item013",
+   "item009",
+   "item028",
+   "item024",
+   "item004",
+   "item026",
+   "item006"
+  ]
+ },
+ {
+  "uid": "train-24",
+  "history": [
+   "[Coffee Scale | 5.0]",
+   "[Plant Labels | 2.0]",
+   "[Merino Socks | 2.0]",
+   "[Cold Brew Jar | 4.0]",
+   "[Milk Frother | 5.0]",
+   "[Espresso Tamper | 4.0]",
+   "[Gooseneck Kettle | 4.0]"
+  ],
+  "positive": "item001",
+  "negative": [
+   "item031",
+   "item021",
+   "item014",
+   "item023",
+   "item028",
+   "item024",
+   "item018",
+   "item027",
+   "item009"
+  ]
+ },
+ {
+  "uid": "train-25",
+  "history": [
+   "[Garden Gloves | 5.0]",
+   "[Pruning Shears | 5.0]",
+   "[Seed Starter Tray | 4.0]",
+   "[Compost Bin | 4.0]",
+   "[Herb Planter | 5.0]",
+   "[Standing Desk | 1.0]",
+   "[Pour-over Dripper | 1.0]"
+  ],
+  "positive": "item026",
+  "negative": [
+   "item003",
+   "item019",
+   "item000",
+   "item008",
+   "item009",
+   "item007",
+   "item004",
+   "item022",
+   "item006"
+  ]
+ },
+ {
+  "uid": "train-26",
+  "history": [
+   "[Coffee Scale | 5.0]",
+   "[Paper Filters | 5.0]",
+   "[Plant Labels | 2.0]",
+   "[Milk Frother | 5.0]",
+   "[Gooseneck Kettle | 4.0]",
+   "[Hydration Pack | 1.0]",
+   "[Espresso Tamper | 5.0]"
+  ],
+  "positive": "item000",
+  "negative": [
+   "item023",
+   "item020",
+   "item015",
+   "item014",
+   "item022",
+   "item028",
+   "item009",
+   "item030",
+   "item025"
+  ]
+ },
+ {
+  "uid": "train-27",
+  "history": [
+   "[Running Belt | 4.0]",
+   "[Head Torch | 4.0]",
+   "[Compression Sleeves | 5.0]",
+   "[Reflective Vest | 4.0]",
+   "[Trail Shoes | 5.0]",
+   "[Task Lamp | 1.0]",
+   "[Desk Mat | 2.0]"
+  ],
+  "positive": "item012",
+  "negative": [
+   "item023",
+   "item016",
+   "item031",
+   "item006",
+   "item018",
+   "item030",
+   "item001",
+   "item025",
+   "item024"
+  ]
+ },
+ {
+  "uid": "train-28",
+  "history": [
+   "[Foam Roller | 5.0]",
+   "[Running Belt | 5.0]",
+   "[Trail Shoes | 4.0]",
+   "[Head Torch | 4.0]",
+   "[Coffee Scale | 1.0]",
+   "[Reflective Vest | 5.0]",
+   "[Mechanical Keyboard | 1.0]"
+  ],
+  "positive": "item012",
+  "negative": [
+   "item000",
+   "item024",
+   "item001",
+   "item006",
+   "item019",
+   "item002",
+   "item028",
+   "item030",
+   "item027"
+  ]
+ },
+ {
+  "uid": "train-29",
+  "history": [
+   "[Hydration Pack | 4.0]",
+   "[Foam Roller | 5.0]",
+   "[Reflective Vest | 5.0]",
+   "[Merino Socks | 5.0]",
+   "[Burr Grinder | 1.0]",
+   "[Monitor Arm | 1.0]",
+   "[Head Torch | 5.0]"
+  ],
+  "positive": "item015",
+  "negative": [
+   "item022",
+   "item031",
+   "item003",
+   "item002",
+   "item028",
+   "item007",
+   "item029",
+   "item004",
+   "item021"
+  ]
+ },
+ {
+  "uid": "train-30",
+  "history": [
+   "[Desk Mat | 2.0]",
+   "[Merino Socks | 4.0]",
+   "[Standing Desk | 2.0]",
+   "[Hydration Pack | 4.0]",
+   "[Trail Shoes | 5.0]",
+   "[Head Torch | 4.0]",
+   "[Compression Sleeves | 4.0]"
+  ],
+  "positive": "item013",
+  "negative": [
+   "item022",
+   "item024",
+   "item027",
+   "item031",
+   "item025",
+   "item016",
+   "item026",
+   "item007",
+   "item000"
+  ]
+ },
+ {
+  "uid": "train-31",
+  "history": [
+   "[Burr Grinder | 5.0]",
+   "[Espresso Tamper | 4.0]",
+   "[Compost Bin | 1.0]",
+   "[Paper Filters | 4.0]",
+   "[Milk Frother | 5.0]",
+   "[Coffee Scale | 4.0]",
+   "[Cable Tray | 2.0]"
+  ],
+  "positive": "item000",
+  "negative": [
+   "item015",
+   "item031",
+   "item010",
+   "item024",
+   "item017",
+   "item018",
+   "item030",
+   "item019",
+   "item023"
+  ]
+ }
+]

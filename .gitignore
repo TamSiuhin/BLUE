@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets and local settings.
+.env
+*.key
+*.pem
+
+# Data, checkpoints and logs.
+/data/
+/experiments/
+/outputs/
+*.safetensors
+events.out.tfevents.*

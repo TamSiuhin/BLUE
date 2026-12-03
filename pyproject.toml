@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blue-personalization"
+version = "0.1.0"
+description = "Bridging Textual Profiles and Latent User Embeddings for Personalization"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+  "absl-py",
+  "clu",
+  "einops",
+  "etils[epath]",
+  "huggingface-hub",
+  "jax>=0.6",
+  "numpy",
+  "orbax-checkpoint>=0.11.10",
+  "pyyaml",
+  "safetensors",
+  "sentencepiece",
+  # These two only write the TensorBoard logs.
+  "tensorboard",
+  "tensorflow",
+  "transformers",
+]
+
+[project.optional-dependencies]
+cuda = ["jax[cuda12]"]
+tpu = ["jax[tpu]"]
+# PyTorch is only needed to check the checkpoint converter.
+dev = ["pytest", "scipy", "torch"]
+
+[tool.setuptools.packages.find]
+include = ["blue*", "simply*"]
+
+[tool.pytest.ini_options]
+python_files = ["*_test.py"]
+testpaths = ["tests", "simply"]
